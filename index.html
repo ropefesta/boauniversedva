@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BOA — Luxury Carry-On</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --cherry-1: #5b1416;    /* main deep cherry */
+      --cherry-2: #3f0b0c;
+      --cream: #f7efe6;
+      --gold: #d4af37;
+      --muted-white: rgba(255,255,255,0.85);
+      --glass: rgba(255,255,255,0.04);
+      --max: 1300px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Montserrat', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,var(--cherry-1), var(--cherry-2));
+      color: var(--muted-white);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* thin top white bar like the screenshot */
+    .topbar{
+      background: #fff;
+      color:#6b2530;
+      padding:10px 0;
+      font-size:13px;
+      letter-spacing:0.6px;
+    }
+    .topbar .container{display:flex; justify-content:space-between; align-items:center; gap:12px}
+
+    .container{max-width:var(--max); margin:0 auto; padding:0 24px;}
+
+    /* Header / nav */
+    header{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:20px 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      backdrop-filter: blur(4px);
+    }
+    .logo{
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size:34px;
+      letter-spacing:6px;
+    }
+    nav ul{display:flex; gap:26px; list-style:none; margin:0; padding:0; align-items:center}
+    nav a{color: rgba(255,255,255,0.88); text-decoration:none; font-size:13px; letter-spacing:1px}
+    nav a:hover{color:var(--gold)}
+    .nav-icons{display:flex; gap:12px; align-items:center}
+    .icon{background:transparent; border:0; color:inherit; font-size:16px; cursor:pointer}
+
+    /* HERO */
+    .hero{
+      min-height:72vh;
+      display:grid;
+      grid-template-columns: 1fr 640px;
+      align-items:center;
+      gap:24px;
+      max-width:var(--max);
+      margin:36px auto;
+      padding:0 24px;
+    }
+
+    .hero-left{
+      padding-right:20px;
+      max-width:720px;
+    }
+    .eyebrow{
+      text-transform:uppercase;
+      font-size:12px;
+      color: rgba(255,255,255,0.6);
+      letter-spacing:3px;
+      margin-bottom:18px;
+    }
+    .hero-title{
+      font-family: 'Playfair Display', serif;
+      font-size:56px;
+      line-height:1.06;
+      margin:0 0 18px 0;
+      color: #fff;
+      letter-spacing:-0.6px;
+    }
+    .hero-sub{
+      color: rgba(255,255,255,0.8);
+      font-size:16px;
+      margin-bottom:22px;
+      max-width:640px;
+    }
+    .cta-row{display:flex; gap:14px; align-items:center}
+    .btn{
+      padding:12px 18px;
+      border-radius:8px;
+      font-weight:600;
+      cursor:pointer;
+    }
+    .btn-outline{
+      background:transparent;
+      color:var(--cream);
+      border:1px solid rgba(255,255,255,0.18);
+    }
+    .btn-gold{
+      background:transparent;
+      color:var(--gold);
+      border:1px solid var(--gold);
+      letter-spacing:1px;
+      padding:11px 22px;
+    }
+
+    /* hero right — product stage */
+    .hero-right{
+      position:relative;
+      display:flex; align-items:center; justify-content:center;
+      padding:36px;
+    }
+    .stage{
+      width:560px;
+      height:420px;
+      border-radius:18px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.18));
+      box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+      overflow:hidden;
+      display:flex; align-items:flex-end; justify-content:center;
+      position:relative;
+      padding: 18px;
+
+    
+    }
+    .stage img{
+      width:100%;
+      height:110%;
+      display:block;
+      border-radius: 18px;
+      transform:translateY(6px);
+      object-fit:cover;
+    }
+
+    /* carousel dots */
+    .dots{
+      display:flex; gap:8px; justify-content:center; align-items:center; margin-top:12px;
+    }
+    .dot{
+      width:9px; height:9px; border-radius:50%;
+      background: rgba(255,255,255,0.22);
+      cursor:pointer;
+      border:1px solid rgba(255,255,255,0.06);
+    }
+    .dot.active{ background: var(--gold); box-shadow: 0 4px 10px rgba(0,0,0,0.5) }
+
+    /* featured grid */
+    .features{max-width:var(--max); margin:40px auto; padding:28px 24px}
+    .grid{display:grid; grid-template-columns: repeat(3,1fr); gap:22px}
+    .card{background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+          padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.03)}
+    .card img{width:100%; height:220px; object-fit:cover; border-radius:8px}
+    .card h4{font-family:'Playfair Display'; margin:12px 0 6px; color:#fff}
+    .card p{margin:0; color:rgba(255,255,255,0.78)}
+    .price{display:flex; justify-content:space-between; align-items:center; margin-top:10px}
+    .price .now{color:var(--gold); font-weight:700}
+
+    /* footer */
+    footer{padding:32px 24px; margin-top:24px; border-top:1px solid rgba(255,255,255,0.03)}
+    .footer-grid{display:flex; justify-content:space-between; gap:24px; align-items:flex-start; max-width:var(--max); margin:0 auto}
+
+    /* responsive */
+    @media (max-width:1100px){
+      .hero{grid-template-columns: 1fr 480px}
+      .stage{width:420px; height:360px}
+      .hero-title{font-size:48px}
+    }
+    @media (max-width:820px){
+      .topbar .container{flex-direction:column; gap:8px}
+      .hero{grid-template-columns:1fr; margin:26px 10px}
+      .hero-right{order: -1}
+      .stage{width:100%; height:300px; border-radius:12px}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      nav ul{display:none}
+    }
+    @media (max-width:480px){
+      .hero-title{font-size:30px}
+      .grid{grid-template-columns:1fr}
+      .logo{font-size:26px}
+      header{padding:14px}
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- top thin white bar -->
+  <div class="topbar" aria-hidden="false">
+    <div class="container">
+      <div>Free shipping over $150 &nbsp; • &nbsp; 30-day returns</div>
+      <div style="opacity:0.8">Contact • Track Order</div>
+    </div>
+  </div>
+
+  <!-- header -->
+  <header>
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between">
+      <div style="display:flex; align-items:center; gap:18px">
+        <div class="logo" aria-label="BOA logo">BOA</div>
+        <div style="color:rgba(255,255,255,0.7); font-size:13px; letter-spacing:1px">Universe</div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#">Handbags</a></li>
+          <li><a href="#">Backpacks</a></li>
+          <li><a href="#">Suitcases</a></li>
+          <li><a href="#">New</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-icons">
+        <button class="icon" aria-label="search">🔍</button>
+        <button class="icon" aria-label="account">👤</button>
+        <button class="icon" aria-label="cart">👜</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero" role="region" aria-label="Hero">
+      <div class="hero-left">
+        <div class="eyebrow">Carry-On Store</div>
+        <h1 class="hero-title">Timeless pieces, crafted for travel.</h1>
+        <p class="hero-sub">
+          Discover BOA — a refined collection of handbags, backpacks and compact suitcases.
+          Thoughtful details, gold accents and elevated silhouettes made for the modern woman.
+        </p>
+
+        <div class="cta-row">
+          <button class="btn btn-gold" onclick="scrollToProducts()">Shop Now</button>
+          <button class="btn btn-outline">Explore Collections</button>
+        </div>
+
+        <div style="margin-top:26px; color:rgba(255,255,255,0.6); font-size:13px">
+          <strong style="color:var(--gold); margin-right:8px">New:</strong> Limited edition Rosé Tote — 20 pieces only.
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="stage" id="heroStage" aria-hidden="true">
+          <img id="heroImage" src="https://images.unsplash.com/photo-1543165365-c4e3a9f9870d?auto=format&fit=crop&w=1400&q=80" alt="Luxury handbag & travel set">
+        </div>
+      </div>
+    </section>
+
+    <div class="container center" style="display:flex; justify-content:center;">
+      <div class="dots" role="tablist" aria-label="Hero slides">
+        <div class="dot active" data-index="0" onclick="goTo(0)"></div>
+        <div class="dot" data-index="1" onclick="goTo(1)"></div>
+        <div class="dot" data-index="2" onclick="goTo(2)"></div>
+      </div>
+    </div>
+
+    <!-- featured products -->
+    <section id="products" class="features" aria-label="Featured products">
+      <h3 style="font-family:'Playfair Display'; font-size:22px; margin-bottom:18px">Featured</h3>
+      <div class="grid">
+        <article class="card">
+          <img src="images/softpeble.jpg" alt="Rosé Tote">
+          <h4>Rosé Tote</h4>
+          <p>Soft pebble leather, interior organizer, gold hardware.</p>
+          <div class="price">
+            <div style="font-size:14px"><span class="now">$249</span><br><small style="opacity:.7">Free returns</small></div>
+            <button class="btn btn-outline" style="height:36px">View</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/detachable.jpg" alt="Willow Satchel">
+          <h4>Willow Satchel</h4>
+          <p>Structured design, detachable strap, evening-ready.</p>
+          <div class="price">
+            <div style="font-size:14px"><span class="now">$329</span><br><small style="opacity:.7">Limited edition</small></div>
+            <button class="btn btn-outline" style="height:36px">View</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/laptop.jpg" alt="Ava Backpack">
+          <h4>Ava Backpack</h4>
+          <p>Convertible straps, laptop sleeve, gold trim.</p>
+          <div class="price">
+            <div style="font-size:14px"><span class="now">$199</span><br><small style="opacity:.7">Urban favorite</small></div>
+            <button class="btn btn-outline" style="height:36px">View</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- footer -->
+  <footer>
+    <div class="footer-grid container">
+      <div>
+        <div style="font-family:'Playfair Display'; font-size:20px; color:var(--gold)">BOA</div>
+        <div style="margin-top:8px; color:rgba(255,255,255,0.65); font-size:13px">Luxury carry-on for the modern traveller.</div>
+      </div>
+
+      <div style="display:flex; gap:40px; color:rgba(255,255,255,0.8)">
+        <div>
+          <div style="font-weight:700; margin-bottom:8px">Shop</div>
+          <div style="font-size:14px">Handbags<br>Backpacks<br>Suitcases</div>
+        </div>
+        <div>
+          <div style="font-weight:700; margin-bottom:8px">Company</div>
+          <div style="font-size:14px">About<br>Careers<br>Contact</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // HERO carousel logic (3 slides)
+    const slides = [
+      {
+        src: "images/putnicketorbe.jpg",
+        alt: "Luxury handbag & travel set"
+      },
+      {
+        src: "images/metalnatorba.jpg",
+        alt: "Elegant leather tote with gold hardware"
+      },
+      {
+        src: "images/novcanik.jpg",
+        alt: "Compact suitcase and handbag"
+      }
+    ];
+
+    let current = 0;
+    const heroImage = document.getElementById('heroImage');
+    const dots = document.querySelectorAll('.dot');
+    let autoplay = true;
+    let timer = null;
+
+    function setSlide(index){
+      current = index % slides.length;
+      heroImage.src = slides[current].src;
+      heroImage.alt = slides[current].alt;
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    }
+
+    function goTo(i){
+      setSlide(i);
+      // reset autoplay timer
+      if(autoplay){ clearInterval(timer); timer = setInterval(nextSlide, 5000); }
+    }
+
+    function nextSlide(){
+      setSlide((current + 1) % slides.length);
+    }
+
+    // start
+    setSlide(0);
+    timer = setInterval(nextSlide, 5000);
+
+    // small helpers
+    function scrollToProducts(){
+      document.getElementById('products').scrollIntoView({behavior:'smooth', block:'start'});
+    }
+
+    // make dots keyboard-accessible
+    dots.forEach((dot, i) => {
+      dot.tabIndex = 0;
+      dot.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter' || e.key === ' ') { goTo(i); e.preventDefault(); }
+      });
+    });
+  </script>
+</body>
+</html>
